@@ -1,0 +1,25 @@
+function doGet(e){
+	var x = HtmlService.createTemplateFromFile("");
+	var y = x.evaluate();
+	var z = z.setXFrameOptionsMode(
+	HtmlService.XFrameOptionsMode.ALLOWALL);
+	return z;
+}
+
+function getSheetData(){
+	var a = SpreadsheetApp.getActiveSpreadsheet();
+	var b =a.getSheetByName('Sheet1');
+	var c =b.getDataRange();
+	return c.getValues();
+}
+
+
+const scriptURL = 'https://script.google.com/macros/s/AKfycbwW9g1cUEf48NTCFUxJu2RGt7Gb6eY_U00AvPWh5AlLHCYEew3TTfB8k75tl87eaCv6sg/exec'
+            const form = document.forms['google-sheet']
+          
+            form.addEventListener('submit', e => {
+              e.preventDefault()
+              fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => alert("Donor registration successful!"))
+                .catch(error => console.error('Error!', error.message))
+            })
